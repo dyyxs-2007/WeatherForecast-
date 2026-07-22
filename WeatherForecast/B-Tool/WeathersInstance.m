@@ -8,7 +8,7 @@
 #import "WeathersInstance.h"
 
 @implementation WeathersInstance
-
+   
 + (instancetype)sharedInstance {
     static WeathersInstance *instance;
     static dispatch_once_t onceToken;
