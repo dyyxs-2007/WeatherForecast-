@@ -44,7 +44,6 @@
     [self setupTableView];
 }
 
-
 //                                                              SearchResultViewController
 - (void)updateSearchResultsForSearchController:(UISearchController *)searchController {
     NSString *currStr = searchController.searchBar.text;
@@ -107,8 +106,6 @@
 
 - (void)setupPageVC:(NSInteger)index {
     self.pageViewController = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStyleScroll navigationOrientation:UIPageViewControllerNavigationOrientationHorizontal options:nil];
-    
-    
     WeatherModel *currModel = self.section[index];
     DetailViewController *detail = [[DetailViewController alloc] init];
     [detail configWithModel:currModel];
@@ -142,6 +139,7 @@
     self.pageViewController = nil;
     self.navigationController.navigationBarHidden = NO;
 }
+
 
 - (void)pageViewController:(UIPageViewController *)pageViewController willTransitionToViewControllers:(NSArray<UIViewController *> *)pendingViewControllers {
     //
@@ -243,10 +241,11 @@
 
 - (void)tableView:(UITableView *)tableView commitEditingStyle:(UITableViewCellEditingStyle)editingStyle forRowAtIndexPath:(NSIndexPath *)indexPath {
     if (editingStyle == UITableViewCellEditingStyleDelete) {
+        WeatherModel *weather = self.section[indexPath.row];
+        CityModel *city = weather.city;
+        [[WeathersInstance sharedInstance].dict removeObjectForKey:@(city.ID)];
         [self.section removeObjectAtIndex:indexPath.row];
         [self.rootView.tableView reloadData];
-        CityModel *city = self.section[indexPath.row];
-        [[WeathersInstance sharedInstance].dict removeObjectForKey:@(city.ID)];
     }
 }
 
