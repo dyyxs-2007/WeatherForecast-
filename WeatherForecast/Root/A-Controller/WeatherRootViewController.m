@@ -81,7 +81,7 @@
     WeatherModel *currModel = detailVC.model;
     NSInteger index = [self.section indexOfObject:currModel];
     if (index == 0) {
-        return self.VC;
+        return nil;
     }//
     DetailViewController *prevVC = [[DetailViewController alloc] init];
     [prevVC configWithModel:self.section[index - 1]];
@@ -97,7 +97,7 @@
     WeatherModel *currModel = detailVC.model;
     NSInteger index = [self.section indexOfObject:currModel];
     if (index == self.section.count - 1) {
-        return self.VC;
+        return nil;
     }//
     DetailViewController *prevVC = [[DetailViewController alloc] init];
     [prevVC configWithModel:self.section[index + 1]];
@@ -106,6 +106,7 @@
 
 - (void)setupPageVC:(NSInteger)index {
     self.pageViewController = [[UIPageViewController alloc] initWithTransitionStyle:UIPageViewControllerTransitionStyleScroll navigationOrientation:UIPageViewControllerNavigationOrientationHorizontal options:nil];
+    self.pageViewController.view.backgroundColor = [UIColor blackColor];
     WeatherModel *currModel = self.section[index];
     DetailViewController *detail = [[DetailViewController alloc] init];
     [detail configWithModel:currModel];
@@ -143,12 +144,12 @@
 
 - (void)pageViewController:(UIPageViewController *)pageViewController willTransitionToViewControllers:(NSArray<UIViewController *> *)pendingViewControllers {
     //
-    if (pendingViewControllers.firstObject ==  self.VC) {
-        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
-            [self removePageVC];
-        });
-        return;
-    }
+//    if (pendingViewControllers.firstObject ==  nil) {
+//        dispatch_after(dispatch_time(DISPATCH_TIME_NOW, (int64_t)(0.2 * NSEC_PER_SEC)), dispatch_get_main_queue(), ^{
+//            [self removePageVC];
+//        });
+//        return;
+//    }
     //
     DetailViewController *nextVC = (DetailViewController *)pendingViewControllers.firstObject;
     [self.bottom configWithIndex:[self.section indexOfObject:nextVC.model] total:self.section.count];
